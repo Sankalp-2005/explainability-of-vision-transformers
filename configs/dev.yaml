@@ -1,0 +1,10 @@
+extends: default.yaml
+
+data:
+  dev_n: 50
+
+lime:
+  num_samples: 200
+
+shap:
+  nsamples: 200

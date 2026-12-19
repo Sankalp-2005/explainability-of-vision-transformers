@@ -1,0 +1,627 @@
+{
+  "artifact_kind": "presentation_demo_gallery",
+  "benchmark_excluded": true,
+  "entries": [
+    {
+      "archive": {
+        "cache_key": "4357b976bc0ddb61d1b4cc79cc326c4bff55dd581d539ef138b98e6c2988c50f",
+        "cache_schema_version": 1,
+        "relative_path": "gallery/original-cat/4357b976bc0ddb61d1b4cc79cc326c4bff55dd581d539ef138b98e6c2988c50f.npz",
+        "sha256": "eefa0d84d5709ba189008f41e4fe2c2c9d6ffa1db3ced48ae268667c538957a2"
+      },
+      "artifact_kind": "presentation_demo_gallery",
+      "benchmark_excluded": true,
+      "config_sha256": "d161e9a30b7d890ced2f17c1812ce01550fa1dfa56827c4918a5e7ccd4e9f159",
+      "created_at_utc": "2026-11-13T05:47:01.398256Z",
+      "description": "Explore how six explanation methods interpret a single image.",
+      "display_name": "Cat on sofa",
+      "gallery_id": "original-cat",
+      "methods": [
+        "rollout",
+        "gradcam",
+        "ig",
+        "lrp",
+        "lime",
+        "shap",
+        "random"
+      ],
+      "not_for_quantitative_reporting": true,
+      "protocol": {
+        "baseline_value": 0.0,
+        "patch_size": 16
+      },
+      "source": {
+        "decoded_rgb_sha256": "4b5890266eb258ebbe97d6baf5077a08f1a452f0f570eb3e45c21aaf7c4ef1d0",
+        "file_sha256": "47cf726b427b9b67093d1649ca267e84a074644b73e19c4f20e567db38a4ae5d",
+        "kind": "bundled_sample",
+        "provenance": "curated_non_benchmark_demo_asset",
+        "relative_path": "samples/cat.jpg"
+      },
+      "target_index": 282,
+      "target_policy": "predicted",
+      "target_probability": 0.5049269795417786,
+      "top5": [
+        {
+          "index": 282,
+          "probability": 0.5049269795417786
+        },
+        {
+          "index": 281,
+          "probability": 0.3237242102622986
+        },
+        {
+          "index": 285,
+          "probability": 0.050175927579402924
+        },
+        {
+          "index": 292,
+          "probability": 0.0018388358876109123
+        },
+        {
+          "index": 622,
+          "probability": 0.0011616852134466171
+        }
+      ],
+      "web_payload": {
+        "relative_path": "web/original-cat/4357b976bc0ddb61d1b4cc79cc326c4bff55dd581d539ef138b98e6c2988c50f.json",
+        "samples": 200,
+        "schema_version": 1,
+        "sha256": "9cfbd841bbae9bb766dc0ee6849d95c54469a6331ffdd41b76e2a4513c703c14"
+      }
+    },
+    {
+      "archive": {
+        "cache_key": "1dd40fc5ec01d0e8633214f3eabcd27c3dc0d340e91478a72e7ed2f8e68579bc",
+        "cache_schema_version": 1,
+        "relative_path": "gallery/golden-retriever-garden/1dd40fc5ec01d0e8633214f3eabcd27c3dc0d340e91478a72e7ed2f8e68579bc.npz",
+        "sha256": "905a3db4d8d00e7b01e9e451b5f05ae1f2b2ff0f17c6d20d6d86b50b9c8e5b0b"
+      },
+      "artifact_kind": "presentation_demo_gallery",
+      "benchmark_excluded": true,
+      "config_sha256": "d161e9a30b7d890ced2f17c1812ce01550fa1dfa56827c4918a5e7ccd4e9f159",
+      "created_at_utc": "2026-11-18T02:59:44.036386Z",
+      "description": "Compare six explanations of the model's prediction for this garden portrait.",
+      "display_name": "Golden retriever in garden",
+      "gallery_id": "golden-retriever-garden",
+      "methods": [
+        "rollout",
+        "gradcam",
+        "ig",
+        "lrp",
+        "lime",
+        "shap"
+      ],
+      "not_for_quantitative_reporting": true,
+      "protocol": {
+        "baseline_value": 0.0,
+        "patch_size": 16
+      },
+      "source": {
+        "decoded_rgb_sha256": "03ba4731beb19f726af9175c784ab016b17cbb5c801f8f3f76bfd16a3b5b04b9",
+        "file_sha256": "fe374cd752ec9925c91be71a94ee06a7eee36a14ff59d4f04212be6948f7bd8b",
+        "kind": "bundled_sample",
+        "provenance": "curated_non_benchmark_demo_asset",
+        "relative_path": "samples/golden_retriever_garden.png"
+      },
+      "target_index": 207,
+      "target_policy": "predicted",
+      "target_probability": 0.8916612267494202,
+      "top5": [
+        {
+          "index": 207,
+          "probability": 0.8916612267494202
+        },
+        {
+          "index": 208,
+          "probability": 0.009053949266672134
+        },
+        {
+          "index": 852,
+          "probability": 0.0022118762135505676
+        },
+        {
+          "index": 255,
+          "probability": 0.002121054334565997
+        },
+        {
+          "index": 222,
+          "probability": 0.0019102063961327076
+        }
+      ],
+      "web_payload": {
+        "relative_path": "web/golden-retriever-garden/1dd40fc5ec01d0e8633214f3eabcd27c3dc0d340e91478a72e7ed2f8e68579bc.json",
+        "samples": 200,
+        "schema_version": 1,
+        "sha256": "9e3387854268de84add67434980a59be3f11786d2678a39027ada6df6b8e44b4"
+      }
+    },
+    {
+      "archive": {
+        "cache_key": "4a7bed13dc1bf3a21f1bfa8dcb0ed5bafbfadadbbada8df03ba600dd657b56d1",
+        "cache_schema_version": 1,
+        "relative_path": "gallery/red-sports-car-coast/4a7bed13dc1bf3a21f1bfa8dcb0ed5bafbfadadbbada8df03ba600dd657b56d1.npz",
+        "sha256": "e4933b13a4a61df132a27ec6ece3ba2b695635d63acd48a53f634a91290d0e1d"
+      },
+      "artifact_kind": "presentation_demo_gallery",
+      "benchmark_excluded": true,
+      "config_sha256": "d161e9a30b7d890ced2f17c1812ce01550fa1dfa56827c4918a5e7ccd4e9f159",
+      "created_at_utc": "2026-11-18T03:38:32.661630Z",
+      "description": "Compare six explanations of the model's prediction for this coastal road scene.",
+      "display_name": "Red sports car on coast road",
+      "gallery_id": "red-sports-car-coast",
+      "methods": [
+        "rollout",
+        "gradcam",
+        "ig",
+        "lrp",
+        "lime",
+        "shap"
+      ],
+      "not_for_quantitative_reporting": true,
+      "protocol": {
+        "baseline_value": 0.0,
+        "patch_size": 16
+      },
+      "source": {
+        "decoded_rgb_sha256": "37f700b887decb9e5f15860046446cc3fd149c304faa70987c77dc41e2df6fe6",
+        "file_sha256": "eee113d07001270874409584899b9ceea416280c2e5918212f90d211f060f991",
+        "kind": "bundled_sample",
+        "provenance": "curated_non_benchmark_demo_asset",
+        "relative_path": "samples/red_sports_car_coast.png"
+      },
+      "target_index": 817,
+      "target_policy": "predicted",
+      "target_probability": 0.8194859623908997,
+      "top5": [
+        {
+          "index": 817,
+          "probability": 0.8194859623908997
+        },
+        {
+          "index": 479,
+          "probability": 0.06466572731733322
+        },
+        {
+          "index": 581,
+          "probability": 0.012232600711286068
+        },
+        {
+          "index": 751,
+          "probability": 0.011463127098977566
+        },
+        {
+          "index": 511,
+          "probability": 0.004182140808552504
+        }
+      ],
+      "web_payload": {
+        "relative_path": "web/red-sports-car-coast/4a7bed13dc1bf3a21f1bfa8dcb0ed5bafbfadadbbada8df03ba600dd657b56d1.json",
+        "samples": 200,
+        "schema_version": 1,
+        "sha256": "29fa1f612b48a092387a808f67cb0cb2bd137901bed5dc1e8d2ae784adb2f5fc"
+      }
+    },
+    {
+      "archive": {
+        "cache_key": "b5c58674f6867fa051bc7d386631ee78458dc9da87543b4b3dd80ba08a745a05",
+        "cache_schema_version": 1,
+        "relative_path": "gallery/scarlet-macaw-branch/b5c58674f6867fa051bc7d386631ee78458dc9da87543b4b3dd80ba08a745a05.npz",
+        "sha256": "0e15555237061d5d9e86cc6ef04541a0d3324a2544f72bc261e7e020fb493b06"
+      },
+      "artifact_kind": "presentation_demo_gallery",
+      "benchmark_excluded": true,
+      "config_sha256": "d161e9a30b7d890ced2f17c1812ce01550fa1dfa56827c4918a5e7ccd4e9f159",
+      "created_at_utc": "2026-11-18T04:08:42.185915Z",
+      "description": "Compare colour, feather texture, and surrounding foliage through six explanation methods.",
+      "display_name": "Scarlet macaw on a branch",
+      "gallery_id": "scarlet-macaw-branch",
+      "methods": [
+        "rollout",
+        "gradcam",
+        "ig",
+        "lrp",
+        "lime",
+        "shap"
+      ],
+      "not_for_quantitative_reporting": true,
+      "protocol": {
+        "baseline_value": 0.0,
+        "patch_size": 16
+      },
+      "source": {
+        "decoded_rgb_sha256": "20596c0c9d51b248a6e3ad262e559c74832c7ebb2eafe4c102b558a8642b5d61",
+        "file_sha256": "e8afd364d5d8da2400b48de8a5a44b68145c347b07e5f21bdce4b78140c2ad9d",
+        "generation": {
+          "prompt": "Use case: photorealistic-natural. Asset type: sample photograph for a Vision Transformer explainability website. Create one realistic editorial wildlife photograph of a scarlet macaw perched on a natural branch, with its entire head, curved beak, red breast, blue and yellow wing feathers clearly visible. A quiet softly blurred tropical green forest in the background, natural diffuse daylight, fine feather texture. Landscape 3:2 composition with the bird comfortably inside the central square crop and space around its silhouette. Crisp detailed focus on the bird. No text, logos, watermark, collage or diagram.",
+          "tool": "built-in image_gen"
+        },
+        "kind": "bundled_sample",
+        "provenance": "curated_non_benchmark_demo_asset",
+        "relative_path": "samples/scarlet_macaw_branch.png"
+      },
+      "target_index": 88,
+      "target_policy": "predicted",
+      "target_probability": 0.8640499114990234,
+      "top5": [
+        {
+          "index": 88,
+          "probability": 0.8640499114990234
+        },
+        {
+          "index": 90,
+          "probability": 0.0015886572655290365
+        },
+        {
+          "index": 87,
+          "probability": 0.001264769583940506
+        },
+        {
+          "index": 130,
+          "probability": 0.0006000555003993213
+        },
+        {
+          "index": 96,
+          "probability": 0.0005077726673334837
+        }
+      ],
+      "web_payload": {
+        "relative_path": "web/scarlet-macaw-branch/b5c58674f6867fa051bc7d386631ee78458dc9da87543b4b3dd80ba08a745a05.json",
+        "samples": 200,
+        "schema_version": 1,
+        "sha256": "8de3e4c310e0c8d8ce6d760099aa3aeba68b923ab4d17c44275a980d90374258"
+      }
+    },
+    {
+      "archive": {
+        "cache_key": "b1d604a91880daf9bf6470e3926291c30bea9ae7529c081cb25e252bf1991765",
+        "cache_schema_version": 1,
+        "relative_path": "gallery/passenger-airliner-sky/b1d604a91880daf9bf6470e3926291c30bea9ae7529c081cb25e252bf1991765.npz",
+        "sha256": "14375b38a98b1b3381793da9bef6a372ed048b0a0d99a4798585f005cba2240e"
+      },
+      "artifact_kind": "presentation_demo_gallery",
+      "benchmark_excluded": true,
+      "config_sha256": "d161e9a30b7d890ced2f17c1812ce01550fa1dfa56827c4918a5e7ccd4e9f159",
+      "created_at_utc": "2026-11-18T06:04:22.474807Z",
+      "description": "Explore how six methods explain an aircraft against an open sky.",
+      "display_name": "Passenger airliner in flight",
+      "gallery_id": "passenger-airliner-sky",
+      "methods": [
+        "rollout",
+        "gradcam",
+        "ig",
+        "lrp",
+        "lime",
+        "shap"
+      ],
+      "not_for_quantitative_reporting": true,
+      "protocol": {
+        "baseline_value": 0.0,
+        "patch_size": 16
+      },
+      "source": {
+        "decoded_rgb_sha256": "44b4b2b8ae18efbeabb1d487b90a1220d4678d698e63555152a951cb2c5671ed",
+        "file_sha256": "f8d1ac51a1ac91196ff5d72fa662d9e2b7829614620db16281281c5a649ad7e2",
+        "generation": {
+          "prompt": "Use case: photorealistic-natural. Asset type: sample photograph for a Vision Transformer explainability website. Create one realistic aviation photograph of a large white passenger airliner flying against a clear blue sky with a few soft clouds, viewed at a three-quarter angle from slightly below. Wings, tail, two underwing jet engines and cockpit windows clearly visible, plane fully inside the frame, natural daylight, fine realistic aircraft details. Landscape 3:2 composition with the aircraft mostly contained within the central square crop. No airline branding, no text, no watermark, no collage or diagram.",
+          "tool": "built-in image_gen"
+        },
+        "kind": "bundled_sample",
+        "provenance": "curated_non_benchmark_demo_asset",
+        "relative_path": "samples/passenger_airliner_sky.png"
+      },
+      "target_index": 404,
+      "target_policy": "predicted",
+      "target_probability": 0.8299232125282288,
+      "top5": [
+        {
+          "index": 404,
+          "probability": 0.8299232125282288
+        },
+        {
+          "index": 908,
+          "probability": 0.03068128228187561
+        },
+        {
+          "index": 895,
+          "probability": 0.002030146773904562
+        },
+        {
+          "index": 812,
+          "probability": 0.0009433081722818315
+        },
+        {
+          "index": 523,
+          "probability": 0.0005418799119070172
+        }
+      ],
+      "web_payload": {
+        "relative_path": "web/passenger-airliner-sky/b1d604a91880daf9bf6470e3926291c30bea9ae7529c081cb25e252bf1991765.json",
+        "samples": 200,
+        "schema_version": 1,
+        "sha256": "b15b17b98a3090e54c8e832ec1f82f8176d637998c0cf1c20e42842758a6a0f1"
+      }
+    },
+    {
+      "archive": {
+        "cache_key": "7c909108e12728b6b2f0ac113520b3b9096d3dafc46906214b22be768ec286b5",
+        "cache_schema_version": 1,
+        "relative_path": "gallery/pineapple-kitchen-table/7c909108e12728b6b2f0ac113520b3b9096d3dafc46906214b22be768ec286b5.npz",
+        "sha256": "436e557d4b33b7cdd7a6bff153a199a3de0d5f083de644fcb6d14f39d727f7a2"
+      },
+      "artifact_kind": "presentation_demo_gallery",
+      "benchmark_excluded": true,
+      "config_sha256": "d161e9a30b7d890ced2f17c1812ce01550fa1dfa56827c4918a5e7ccd4e9f159",
+      "created_at_utc": "2026-11-18T06:52:10.297398Z",
+      "description": "Inspect the spiky crown, textured rind, and background through six explanation methods.",
+      "display_name": "Pineapple on a kitchen table",
+      "gallery_id": "pineapple-kitchen-table",
+      "methods": [
+        "rollout",
+        "gradcam",
+        "ig",
+        "lrp",
+        "lime",
+        "shap"
+      ],
+      "not_for_quantitative_reporting": true,
+      "protocol": {
+        "baseline_value": 0.0,
+        "patch_size": 16
+      },
+      "source": {
+        "decoded_rgb_sha256": "4d471ac19b75d68776b4a93a51dd603f7e24f6975beef359d4b98bb9d6845996",
+        "file_sha256": "0960299a3c030879ca0a40e44b95d24616a96e03f31961a4a0f35babcd5f3530",
+        "generation": {
+          "prompt": "Use case: photorealistic-natural. Asset type: sample photograph for a Vision Transformer explainability website. Create one realistic food photograph of a single whole ripe pineapple standing upright on a dark warm wooden kitchen table. Golden textured diamond-pattern rind and its green spiky crown fully visible. Softly blurred warm neutral kitchen background, natural sidelight, subtle shadows, crisp realistic texture. Landscape 3:2 composition, entire pineapple comfortably within the central square crop with breathing room above crown. No other fruit, no cut slices, no text, watermark, collage or diagram.",
+          "tool": "built-in image_gen"
+        },
+        "kind": "bundled_sample",
+        "provenance": "curated_non_benchmark_demo_asset",
+        "relative_path": "samples/pineapple_kitchen_table.png"
+      },
+      "target_index": 953,
+      "target_policy": "predicted",
+      "target_probability": 0.871330976486206,
+      "top5": [
+        {
+          "index": 953,
+          "probability": 0.871330976486206
+        },
+        {
+          "index": 910,
+          "probability": 0.0023923127446323633
+        },
+        {
+          "index": 954,
+          "probability": 0.0019307469483464956
+        },
+        {
+          "index": 950,
+          "probability": 0.0015597331803292036
+        },
+        {
+          "index": 968,
+          "probability": 0.0013561765663325787
+        }
+      ],
+      "web_payload": {
+        "relative_path": "web/pineapple-kitchen-table/7c909108e12728b6b2f0ac113520b3b9096d3dafc46906214b22be768ec286b5.json",
+        "samples": 200,
+        "schema_version": 1,
+        "sha256": "42c1469de2fb2291965bff11e7b40f613d8dc0b0fb6aeb44f4f0a92ef41ec533"
+      }
+    },
+    {
+      "archive": {
+        "cache_key": "f2b1a45b5aec050b449a2a2e3665073f23e924f273017f997d9b0ffa32c0cdcb",
+        "cache_schema_version": 1,
+        "relative_path": "gallery/web-mallard/f2b1a45b5aec050b449a2a2e3665073f23e924f273017f997d9b0ffa32c0cdcb.npz",
+        "sha256": "be4f875c7552f861ecc375345b2e8256f6d6b96b8d186366e9693b334ad756c9"
+      },
+      "artifact_kind": "presentation_demo_gallery",
+      "benchmark_excluded": true,
+      "config_sha256": "d161e9a30b7d890ced2f17c1812ce01550fa1dfa56827c4918a5e7ccd4e9f159",
+      "created_at_utc": "2026-12-19T09:03:40.538069Z",
+      "description": "Low-resolution public-domain photo by Thomas G. Barnes / U.S. Fish and Wildlife Service.",
+      "display_name": "Duck",
+      "gallery_id": "web-mallard",
+      "methods": [
+        "rollout",
+        "gradcam",
+        "ig",
+        "lrp",
+        "lime",
+        "shap"
+      ],
+      "not_for_quantitative_reporting": true,
+      "protocol": {
+        "baseline_value": 0.0,
+        "patch_size": 16
+      },
+      "source": {
+        "decoded_rgb_sha256": "e69890bf9557a12b19544c2c2b006a819752432bfb94c4b4b71f31ca70e7e87e",
+        "file_sha256": "5e33af3c816737cff6ac0b6a0e33d30f54a2b7c2f617afd0ceb6361a9c8d6404",
+        "kind": "bundled_sample",
+        "provenance": {
+          "credit": "Thomas G. Barnes / U.S. Fish and Wildlife Service",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:Mallard_duck_.jpg"
+        },
+        "relative_path": "samples/web_mallard.jpg"
+      },
+      "target_index": 97,
+      "target_policy": "predicted",
+      "target_probability": 0.8453364968299866,
+      "top5": [
+        {
+          "index": 97,
+          "probability": 0.8453364968299866
+        },
+        {
+          "index": 137,
+          "probability": 0.005153608974069357
+        },
+        {
+          "index": 98,
+          "probability": 0.004531410057097673
+        },
+        {
+          "index": 99,
+          "probability": 0.0025636942591518164
+        },
+        {
+          "index": 136,
+          "probability": 0.0014677883591502905
+        }
+      ],
+      "web_payload": {
+        "relative_path": "web/web-mallard/f2b1a45b5aec050b449a2a2e3665073f23e924f273017f997d9b0ffa32c0cdcb.json",
+        "samples": 200,
+        "schema_version": 1,
+        "sha256": "4aa7ddfe7340bc75f34495551d353384d8caf93c9490cccb1c9e93bdace866b8"
+      }
+    },
+    {
+      "archive": {
+        "cache_key": "3ffc9125957301ab678c276cc4f12e2727ebc220b155c520ac5b82c965930439",
+        "cache_schema_version": 1,
+        "relative_path": "gallery/web-red-fox/3ffc9125957301ab678c276cc4f12e2727ebc220b155c520ac5b82c965930439.npz",
+        "sha256": "748f743900159c92ea26d477ba74079874a24e5b09df32cc138e7fa42a6217d5"
+      },
+      "artifact_kind": "presentation_demo_gallery",
+      "benchmark_excluded": true,
+      "config_sha256": "d161e9a30b7d890ced2f17c1812ce01550fa1dfa56827c4918a5e7ccd4e9f159",
+      "created_at_utc": "2026-12-19T09:14:15.792718Z",
+      "description": "Low-resolution public-domain photo by Jim Thiele / U.S. Fish and Wildlife Service.",
+      "display_name": "Fox",
+      "gallery_id": "web-red-fox",
+      "methods": [
+        "rollout",
+        "gradcam",
+        "ig",
+        "lrp",
+        "lime",
+        "shap"
+      ],
+      "not_for_quantitative_reporting": true,
+      "protocol": {
+        "baseline_value": 0.0,
+        "patch_size": 16
+      },
+      "source": {
+        "decoded_rgb_sha256": "503ff01dfa8a751920b51fd43365e264962e670c084483f7a6db42ed9fe773cd",
+        "file_sha256": "8669246fa96a1c5a39a6b3cd47ff86a78241da070c941739660e00051ec548a0",
+        "kind": "bundled_sample",
+        "provenance": {
+          "credit": "Jim Thiele / U.S. Fish and Wildlife Service",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:Vulpes_vulpes_standing.jpg"
+        },
+        "relative_path": "samples/web_red_fox.jpg"
+      },
+      "target_index": 277,
+      "target_policy": "predicted",
+      "target_probability": 0.7760056853294373,
+      "top5": [
+        {
+          "index": 277,
+          "probability": 0.7760056853294373
+        },
+        {
+          "index": 278,
+          "probability": 0.06499339640140533
+        },
+        {
+          "index": 280,
+          "probability": 0.04845213517546654
+        },
+        {
+          "index": 274,
+          "probability": 0.005813795607537031
+        },
+        {
+          "index": 272,
+          "probability": 0.004363375250250101
+        }
+      ],
+      "web_payload": {
+        "relative_path": "web/web-red-fox/3ffc9125957301ab678c276cc4f12e2727ebc220b155c520ac5b82c965930439.json",
+        "samples": 200,
+        "schema_version": 1,
+        "sha256": "e310b0b9f719d78c62c7b76d83d0a64c4369655043f9b1d6b518a2404cb938c3"
+      }
+    },
+    {
+      "archive": {
+        "cache_key": "95187d788f16e4e6728ec41e1d6ec8c399623fc11ec9fd09e3121dae0278e530",
+        "cache_schema_version": 1,
+        "relative_path": "gallery/web-steam-train/95187d788f16e4e6728ec41e1d6ec8c399623fc11ec9fd09e3121dae0278e530.npz",
+        "sha256": "192fc6b46537416e4f2742b70fdc8f262b535bcbcb39f566cc3df4fddbbbe08d"
+      },
+      "artifact_kind": "presentation_demo_gallery",
+      "benchmark_excluded": true,
+      "config_sha256": "d161e9a30b7d890ced2f17c1812ce01550fa1dfa56827c4918a5e7ccd4e9f159",
+      "created_at_utc": "2026-12-19T09:24:10.960728Z",
+      "description": "Low-resolution public-domain photo by National Park Service.",
+      "display_name": "Train",
+      "gallery_id": "web-steam-train",
+      "methods": [
+        "rollout",
+        "gradcam",
+        "ig",
+        "lrp",
+        "lime",
+        "shap"
+      ],
+      "not_for_quantitative_reporting": true,
+      "protocol": {
+        "baseline_value": 0.0,
+        "patch_size": 16
+      },
+      "source": {
+        "decoded_rgb_sha256": "3fc6ce462b28defeb52b91e66265412318c8cb4a7a8c396fe4f85e99422f3eeb",
+        "file_sha256": "9207ac9d27b8d2f06935284ffa9ab82dc1c2ef1a40189d57f7fd352bbe5d9bc6",
+        "kind": "bundled_sample",
+        "provenance": {
+          "credit": "National Park Service",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:Steamtown_National_Historic_Site.jpg"
+        },
+        "relative_path": "samples/web_steam_train.jpg"
+      },
+      "target_index": 820,
+      "target_policy": "predicted",
+      "target_probability": 0.8499668836593628,
+      "top5": [
+        {
+          "index": 820,
+          "probability": 0.8499668836593628
+        },
+        {
+          "index": 705,
+          "probability": 0.0070891594514250755
+        },
+        {
+          "index": 547,
+          "probability": 0.003277207724750042
+        },
+        {
+          "index": 565,
+          "probability": 0.002578742802143097
+        },
+        {
+          "index": 888,
+          "probability": 0.0008451820467598736
+        }
+      ],
+      "web_payload": {
+        "relative_path": "web/web-steam-train/95187d788f16e4e6728ec41e1d6ec8c399623fc11ec9fd09e3121dae0278e530.json",
+        "samples": 200,
+        "schema_version": 1,
+        "sha256": "20b8d67fef6e17a056169237b20f471430cf9057353052b2e46407ca02d12ea4"
+      }
+    }
+  ],
+  "not_for_quantitative_reporting": true,
+  "schema_version": 1
+}

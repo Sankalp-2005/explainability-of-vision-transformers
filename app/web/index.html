@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explainability of Vision Transformers — explore how a Vision Transformer reaches an image prediction."
+    />
+    <title>Explainability of Vision Transformers</title>
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/styles.css?v=evidence-report" />
+    <link rel="stylesheet" href="/assets/spatial-story.css?v=pill-controls" />
+    <link rel="stylesheet" href="/assets/cinema.css?v=trace-crossfade" />
+  </head>
+  <body data-workspace="home" data-home-entry="pending">
+    <a class="skip-link" href="#explore">Skip to image explorer</a>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="icon-control" href="#top" aria-label="Home" title="Home">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m3 11 9-7 9 7M6 9v11h12V9M10 20v-6h4v6"/></svg>
+        </a>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i></i><i></i>
+            <i></i><i></i><i></i>
+            <i></i><i></i><i></i>
+          </span>
+          <span class="brand-name">Explainability <span>of Vision Transformers</span></span>
+        </div>
+        <button class="icon-control" id="sound-toggle" type="button" aria-label="Play background music" title="Play background music" aria-controls="background-music">
+          <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></span>
+        </button>
+      </header>
+
+      <main id="top">
+        <section class="spatial-story" data-phase="0" aria-labelledby="spatial-title">
+          <div class="spatial-copy">
+            <h1 id="spatial-title">See beyond <em>the prediction.</em></h1>
+          </div>
+          <div class="spatial-track">
+            <div class="spatial-stage">
+              <div class="spatial-visual">
+                <div class="spatial-art" role="img" aria-label="A cat image separating into 196 patches and showing the model’s explanation">
+                  <figure class="spatial-fallback" aria-hidden="true">
+                    <img src="/assets/scene/guide-cat-input.webp" width="1120" height="1120" alt="" fetchpriority="high" />
+                  </figure>
+                  <canvas id="token-scene" width="720" height="720" aria-hidden="true"></canvas>
+                  <div class="scene-coordinate scene-coordinate-top" aria-hidden="true">ViT-B/16 <span>224 × 224</span></div>
+                  <div class="scene-coordinate scene-coordinate-bottom" aria-hidden="true"><span>Image → tokens → evidence</span>Example analysis</div>
+                </div>
+                <div class="scene-method-nav" role="group" aria-label="Browse cat explanations" hidden>
+                  <button class="scene-method-arrow" type="button" data-scene-step="-1" aria-label="Previous explanation method" aria-controls="scene-method-captions"><span aria-hidden="true"></span></button>
+                  <button class="scene-method-arrow" type="button" data-scene-step="1" aria-label="Next explanation method" aria-controls="scene-method-captions"><span aria-hidden="true"></span></button>
+                </div>
+              </div>
+              <div class="spatial-footer">
+                <div class="spatial-caption-track">
+                  <div class="spatial-caption" data-scene-caption="0">
+                    <h2>Every explanation starts with an image.</h2>
+                    <p>A 224 × 224 crop gives the model and every explanation method the same view.</p>
+                  </div>
+                  <div class="spatial-caption" data-scene-caption="1">
+                    <h2>One image. 196 visual tokens.</h2>
+                    <p>Each 16 × 16 patch becomes a token. The transformer relates these patches across the image.</p>
+                  </div>
+                  <div class="spatial-caption" data-scene-caption="2">
+                    <h2>The evidence comes into view.</h2>
+                    <div class="scene-method-captions" id="scene-method-captions" aria-live="polite">
+                      <div class="scene-method-caption" data-scene-overlay="/assets/scene/guide-cat-gradcam.webp" data-selected>
+                        <h3>Grad-CAM</h3>
+                        <p>Gradients highlight features that support the “tiger cat” score. Warmer areas stand out across the cat’s back and chest.</p>
+                      </div>
+                      <div class="scene-method-caption" data-scene-overlay="/assets/scene/guide-cat-lime.webp">
+                        <h3>LIME</h3>
+                        <p>LIME masks groups of pixels to estimate their influence. Red near the cheek supports “tiger cat” and blue areas weigh against it.</p>
+                      </div>
+                      <div class="scene-method-caption" data-scene-overlay="/assets/scene/cat-rollout.webp">
+                        <h3>Attention Rollout</h3>
+                        <p>Bright spots trace attention through the model’s layers. Here the sofa also lights up. Rollout is independent of the predicted class.</p>
+                      </div>
+                      <div class="scene-method-caption" data-scene-overlay="/assets/scene/cat-ig.webp">
+                        <h3>Integrated Gradients</h3>
+                        <p>This method traces gradients from a neutral image to the photo. Red pixels support “tiger cat” and blue pixels weigh against it.</p>
+                      </div>
+                      <div class="scene-method-caption" data-scene-overlay="/assets/scene/cat-lrp.webp">
+                        <h3>Transformer LRP</h3>
+                        <p>This method traces the “tiger cat” score backward through the transformer. The warmest areas cluster around the eyes and muzzle.</p>
+                      </div>
+                      <div class="scene-method-caption" data-scene-overlay="/assets/scene/cat-shap.webp">
+                        <h3>KernelSHAP</h3>
+                        <p>Combining masked regions estimates how much each one adds to the prediction. Red over the forehead supports “tiger cat.”</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="scene-journey" aria-hidden="true">
+                  <span>Model input</span><i></i><span>Patch tokens</span><i></i><span>Class evidence</span>
+                </div>
+                <div class="spatial-actions">
+                  <a class="button scene-action" href="#explore">Explore an image</a>
+                  <a class="button scene-action" href="#how-it-works">How it works</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="explore-section" id="explore" aria-labelledby="explore-title">
+          <div class="section-heading" data-reveal="heading">
+            <h2 id="explore-title">Upload an image</h2>
+          </div>
+          <label class="upload-entry" for="image-upload" data-reveal="content">
+            <input id="image-upload" type="file" accept="image/jpeg,image/png" />
+            <span class="upload-entry-icon" aria-hidden="true"><i>↑</i></span>
+            <strong class="upload-entry-copy">Choose an image to investigate</strong>
+            <span class="upload-entry-action">Browse files</span>
+          </label>
+
+          <div class="recent-section" aria-labelledby="recent-title">
+            <h3 class="recent-heading" id="recent-title" tabindex="-1">Recent images</h3>
+            <p class="recent-status" id="recent-status" role="status" hidden></p>
+            <div class="image-grid recent-grid" id="recent-grid" aria-live="polite">
+              <div class="loading-card"><span></span><span></span><span></span></div>
+              <div class="loading-card"><span></span><span></span><span></span></div>
+              <div class="loading-card"><span></span><span></span><span></span></div>
+            </div>
+            <p class="recent-empty" id="recent-empty" hidden>No recent images are available yet. Upload an image to begin.</p>
+          </div>
+        </section>
+
+        <section class="configuration-panel" id="configuration" hidden aria-labelledby="configuration-title">
+          <div class="configuration-summary" data-reveal="heading">
+            <img id="selected-preview" alt="Selected image preview" />
+            <div>
+              <h2 id="configuration-title">Explore <span id="selected-title">this image</span></h2>
+            </div>
+            <button class="text-button" id="change-image" type="button">Change image</button>
+          </div>
+          <div class="setup-grid" data-reveal="content">
+            <fieldset class="method-fieldset">
+              <legend>Choose explanation methods</legend>
+              <p class="field-help">The times below estimate how long each explanation takes on this CPU. Live analysis also tests how removing or restoring patches affects the prediction.</p>
+              <p class="method-availability" id="method-availability" hidden></p>
+              <details class="method-guide-details">
+                <summary>Help me choose</summary>
+                <div class="method-selection-guide">
+                <div>
+                  <span class="method-guide-number">01</span>
+                  <h3>Look for agreement</h3>
+                  <p>When independent methods highlight a similar area, that is a stronger clue than one map alone.</p>
+                </div>
+                <div>
+                  <span class="method-guide-number">02</span>
+                  <h3>Choose the question</h3>
+                  <p>Attention asks where information travels; gradient and relevance methods ask what affects this class; perturbation methods test regions.</p>
+                </div>
+                <div>
+                  <span class="method-guide-number">03</span>
+                  <h3>Balance depth and time</h3>
+                  <p>LIME and KernelSHAP take longer with more samples.</p>
+                </div>
+                </div>
+              </details>
+              <div class="method-picker" id="method-picker">
+                <label class="method-choice">
+                  <input type="checkbox" value="rollout" checked />
+                  <span><b>Attention Rollout <span class="method-time">≈0.4 s</span></b><small>Where does information flow? Follow attention connections across transformer layers.</small></span>
+                </label>
+                <label class="method-choice">
+                  <input type="checkbox" value="gradcam" checked />
+                  <span><b>Grad-CAM <span class="method-time">≈1 s</span></b><small>Which features support this class? Locate influential regions using class gradients.</small></span>
+                </label>
+                <label class="method-choice">
+                  <input type="checkbox" value="ig" />
+                  <span><b>Integrated Gradients <span class="method-time">≈1–2 min</span></b><small>How do pixels affect the score? Trace contributions from a baseline to the image.</small></span>
+                </label>
+                <label class="method-choice">
+                  <input type="checkbox" value="lrp" checked />
+                  <span><b>Transformer LRP <span class="method-time">≈4 s</span></b><small>Where is relevance assigned? Trace class evidence back through the transformer.</small></span>
+                </label>
+                <label class="method-choice method-choice-deep">
+                  <input type="checkbox" value="lime" />
+                  <span><b>LIME <span class="method-time" data-perturbation-seconds="48">≈50 s</span></b><small>What changes when regions are hidden? Fit a local explanation from altered images.</small></span>
+                </label>
+                <label class="method-choice method-choice-deep">
+                  <input type="checkbox" value="shap" />
+                  <span><b>KernelSHAP <span class="method-time" data-perturbation-seconds="52">≈50 s</span></b><small>What does each region contribute? Compare different combinations of visible regions.</small></span>
+                </label>
+              </div>
+            </fieldset>
+            <aside class="analysis-options">
+              <label for="samples">Perturbation samples <span class="info-wrap"><button class="info-button" type="button" data-info="Perturbation samples are the number of altered image versions used by LIME and KernelSHAP to estimate which regions influence the selected prediction." aria-label="Explain perturbation samples">i</button></span><output id="samples-value">200</output></label>
+              <input id="samples" type="range" min="50" max="1000" value="200" step="50" />
+              <button class="button button-primary button-wide" id="run-analysis" type="button">Reveal the model’s evidence <span class="button-arrow" aria-hidden="true">→</span></button>
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+          <div class="guide-backdrop" aria-hidden="true">
+            <div class="guide-scene guide-scene--input is-current"></div>
+            <div class="guide-scene guide-scene--evidence"></div>
+            <div class="guide-scene guide-scene--test"></div>
+            <div class="guide-ripple-lens" id="guide-ripple-lens" hidden>
+              <div class="guide-ripple-refraction"></div>
+              <svg viewBox="0 0 1 1" preserveAspectRatio="none" focusable="false">
+                <path id="guide-ripple-crest" vector-effect="non-scaling-stroke" />
+                <path id="guide-ripple-echo" vector-effect="non-scaling-stroke" />
+              </svg>
+            </div>
+          </div>
+          <svg class="guide-ripple-defs" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+              <filter id="guide-ripple-softness" filterUnits="userSpaceOnUse" x="-.2" y="-.3" width="1.4" height="1.6">
+                <feGaussianBlur stdDeviation=".008 .014" />
+              </filter>
+              <mask id="guide-ripple-mask" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" mask-type="alpha">
+                <path id="guide-ripple-front" fill="white" filter="url(#guide-ripple-softness)" />
+              </mask>
+              <filter id="guide-ripple-band-softness" filterUnits="userSpaceOnUse" x="-.2" y="-.4" width="1.4" height="1.8">
+                <feGaussianBlur stdDeviation=".008 .045" />
+              </filter>
+              <mask id="guide-ripple-band" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox" x="0" y="0" width="1" height="1" mask-type="alpha">
+                <path id="guide-ripple-band-path" fill="none" stroke="white" stroke-width=".24" filter="url(#guide-ripple-band-softness)" />
+              </mask>
+              <filter id="guide-ripple-glass" color-interpolation-filters="sRGB">
+                <feTurbulence type="fractalNoise" baseFrequency=".009 .047" numOctaves="1" seed="32" result="surface" />
+                <feDisplacementMap in="SourceGraphic" in2="surface" scale="18" xChannelSelector="R" yChannelSelector="G" />
+              </filter>
+            </defs>
+          </svg>
+          <div class="section-heading centered" data-reveal="heading">
+            <p class="eyebrow">How it works</p>
+            <h2 id="how-title">From a label to an explanation.</h2>
+            <p>Three connected ideas turn one prediction into evidence you can inspect and test.</p>
+          </div>
+          <ol class="steps" id="how-steps">
+            <li class="how-chapter" tabindex="-1">
+              <svg class="how-diagram" viewBox="0 0 280 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="1" y="9" width="64" height="64" rx="2"/><path d="M22 9v64M44 9v64M1 30h64M1 52h64" opacity=".45"/>
+                <path d="M83 41h40m-6-5 6 5-6 5" opacity=".6"/>
+                <rect x="144" y="25" width="20" height="32"/><rect x="174" y="25" width="20" height="32" opacity=".7"/><rect x="204" y="25" width="20" height="32" opacity=".4"/>
+                <circle cx="245" cy="41" r="1" fill="currentColor"/><circle cx="254" cy="41" r="1" fill="currentColor"/><circle cx="263" cy="41" r="1" fill="currentColor"/>
+              </svg>
+              <span><span class="how-guide-label">How it works · </span>01 · Predict</span>
+              <h3>One shared view.</h3>
+              <p>Your image becomes a 224 × 224 model input, split into 196 patches. A frozen ViT-B/16 relates those patches and produces its class prediction.</p>
+              <ul class="step-points"><li>Class-specific explanations target the predicted top class; rollout tracks attention flow.</li><li>The model-view preview makes the 224 × 224 input visible.</li></ul>
+            </li>
+            <li class="how-chapter" tabindex="-1" hidden>
+              <svg class="how-diagram" viewBox="0 0 280 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="1" y="20" width="58" height="50" rx="2" opacity=".35"/><rect x="13" y="13" width="58" height="50" rx="2" opacity=".6"/><rect x="25" y="6" width="58" height="50" rx="2"/>
+                <circle cx="54" cy="31" r="13" opacity=".5"/><circle cx="54" cy="31" r="5" fill="currentColor" opacity=".2"/>
+                <path d="M101 31h32m-6-5 6 5-6 5M155 15h112M155 31h85M155 47h98M155 63h60" opacity=".55"/>
+              </svg>
+              <span><span class="how-guide-label">How it works · </span>02 · Explain</span>
+              <h3>Different ways to ask why.</h3>
+              <p>Inspect attention flow, class gradients, relevance, and region perturbations. Each perspective reveals a different aspect of the model's behaviour.</p>
+              <ul class="step-points"><li>Use the method descriptions to understand what each map measures.</li><li>Compare patterns across methods instead of treating any one map as final proof.</li></ul>
+            </li>
+            <li class="how-chapter how-chapter--validate" tabindex="-1" hidden>
+              <svg class="how-diagram" viewBox="0 0 280 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M2 7v66h115M2 25h115M2 49h115" opacity=".25"/><path d="m3 13 22 3 17 25 20 17 25 7 29 3" stroke-width="2"/>
+                <path d="M158 7v66h115M158 25h115M158 49h115" opacity=".25"/><path d="m159 67 19-14 18-23 23-13 24-4 29-2" stroke-width="2"/>
+                <circle cx="62" cy="58" r="3" fill="currentColor"/><circle cx="196" cy="30" r="3" fill="currentColor"/>
+              </svg>
+              <span><span class="how-guide-label">How it works · </span>03 · Validate</span>
+              <h3>Put the evidence to a test.</h3>
+              <p>Remove and restore patches in each method’s ranked order. Track the predicted class probability.</p>
+              <ul class="step-points">
+                <li><strong>Lower deletion AUC</strong> means removing patches drops the probability sooner.</li>
+                <li><strong>Higher insertion AUC</strong> means restoring patches recovers the probability sooner.</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
+        <section class="analysis-view" id="analysis" hidden>
+          <span class="analysis-state" id="analysis-state" role="status" aria-live="polite">Beginning the guided audit</span>
+          <div class="analysis-intro">
+            <div>
+              <p class="eyebrow">Evidence workspace</p>
+              <h2 id="analysis-title">Understanding this prediction</h2>
+              <p id="analysis-lede">Move from the model’s visual tokens to an evidence verdict—one question at a time.</p>
+            </div>
+            <a class="button button-quiet" id="download-results" href="#" download>Download overlays</a>
+          </div>
+
+          <section class="trace-progress" aria-labelledby="trace-title">
+            <div class="trace-progress-top">
+              <div>
+                <h3 id="trace-title">Inside this prediction</h3>
+              </div>
+              <div class="trace-current">
+                <span id="trace-progress-count">01 / 05</span>
+                <strong id="trace-current-label">Understanding visual tokens</strong>
+              </div>
+            </div>
+            <div class="trace-progress-track" id="trace-progress-bar" role="progressbar" aria-labelledby="trace-title" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+              <i id="trace-progress-fill"></i>
+            </div>
+            <ol class="trace-milestones" aria-label="Audit progress">
+              <li class="trace-milestone is-current" data-trace-progress="tokenize" aria-current="step"><span aria-hidden="true">01</span><b>Tokens</b></li>
+              <li class="trace-milestone" data-trace-progress="reveal"><span aria-hidden="true">02</span><b>Prediction</b></li>
+              <li class="trace-milestone" data-trace-progress="attribute"><span aria-hidden="true">03</span><b>Evidence</b></li>
+              <li class="trace-milestone" data-trace-progress="challenge"><span aria-hidden="true">04</span><b>Stress test</b></li>
+              <li class="trace-milestone" data-trace-progress="evaluate"><span aria-hidden="true">05</span><b>Verdict</b></li>
+            </ol>
+            <p class="trace-stage-copy" id="trace-stage-copy">First, see the 196 visual patches the transformer uses to reason about this scene. Every later finding refers back to this same grid.</p>
+          </section>
+
+          <section class="trace-token-section" id="trace-tokenize" data-trace-stage="tokenize" aria-labelledby="tokenize-title">
+            <div class="section-heading compact" data-reveal="heading"><div><p class="eyebrow">01 · Tokenize</p><h2 id="tokenize-title">How the transformer sees this image</h2></div><p>The model does not receive one uninterrupted photograph. ViT-B/16 receives a 14 × 14 field of small visual patches and reasons across their relationships.</p></div>
+            <div class="token-grid-showcase" data-reveal="content">
+              <figure class="tokenized-figure">
+                <div class="tokenized-image-view">
+                  <img id="tokenized-image" alt="Selected image divided into Vision Transformer patches" />
+                  <span class="patch-grid" aria-hidden="true"></span>
+                  <canvas class="token-hover" aria-hidden="true" hidden></canvas>
+                </div>
+                <figcaption><strong>196 visual tokens <span class="info-wrap"><button class="info-button" type="button" data-info="A visual token is one 16 × 16 pixel patch converted into a representation the Vision Transformer can compare with every other patch. The model reasons over the 196 token relationships, not a single unbroken photograph." aria-label="Explain visual tokens">i</button></span></strong><span>Each square is one 16 × 16 image patch the transformer can weigh against the rest of the scene.</span></figcaption>
+              </figure>
+              <aside class="token-explainer">
+                <span class="token-orbit" aria-hidden="true">196</span>
+                <div><p class="eyebrow">The first clue</p><h3>Evidence begins at patch level</h3><p>Every explanation in this audit points back to these same locations. That shared coordinate system makes the later evidence views comparable instead of decorative.</p></div>
+              </aside>
+            </div>
+            <div class="stage-meaning-grid" aria-label="How to interpret visual tokens">
+              <article><span>What you are seeing</span><p>A 14 × 14 grid of visual tokens. Each token can contain part of the subject, background, or both.</p></article>
+              <article><span>Why it matters</span><p>Attention, relevance, and patch-removal tests all score these same 196 locations, so their findings can be compared fairly.</p></article>
+              <article><span>Interpretation</span><p>A token is an evidence unit—not an object boundary. Later highlights show which units mattered to the model’s claim.</p></article>
+            </div>
+            <div class="stage-continuation">
+              <div><span class="stage-complete">Token view ready</span><h3>Now establish the claim we are explaining.</h3><p>Next, see the exact class the model selected and the image view it used to make that choice.</p></div>
+              <button class="button button-primary" type="button" data-trace-advance="reveal">See the model’s prediction <span class="button-arrow" aria-hidden="true">→</span></button>
+            </div>
+          </section>
+
+          <section class="prediction-section" id="trace-reveal" data-trace-stage="reveal" aria-labelledby="prediction-question">
+            <div class="trace-section-kicker" data-reveal="heading"><span>02 · Reveal</span><h2 id="prediction-question">What does the model believe it sees?</h2></div>
+            <div class="image-pair" data-reveal="content">
+              <figure><img id="analysis-original" alt="Original selected image" /><figcaption>Original image</figcaption></figure>
+              <figure><img id="analysis-normalized" alt="Image after model preprocessing" /><figcaption>Model view · 224 × 224</figcaption></figure>
+            </div>
+            <div class="prediction-card" data-reveal="aside">
+              <p class="eyebrow">Model prediction</p>
+              <h3 id="prediction-title">—</h3>
+              <p class="prediction-confidence"><span id="prediction-confidence">—</span> <span class="info-wrap"><button class="info-button" type="button" data-info="Confidence is the model’s softmax preference for this label among all labels it considered. It is not a guarantee that the label is objectively correct." aria-label="Explain prediction confidence">i</button></span></p>
+              <p class="prediction-copy">This is the class whose evidence is being examined below.</p>
+              <div class="top-five" id="top-five"></div>
+            </div>
+            <div class="stage-meaning-grid" aria-label="How to interpret the prediction">
+              <article><span>What you are seeing</span><p>The original image beside the 224 × 224 model view used to create the prediction and the ranked alternatives.</p></article>
+              <article><span>What it means</span><p>Class-specific lenses examine support for this prediction. Attention rollout adds a class-agnostic view of how information flows between image regions.</p></article>
+              <article><span>Use confidence carefully</span><p>Confidence measures the model’s preference among labels. It does not by itself prove that the label is correct.</p></article>
+            </div>
+            <div class="stage-continuation">
+              <div><span class="stage-complete">Prediction fixed</span><h3>Now inspect the evidence behind that choice.</h3><p>Different explanation methods will test the same predicted class from complementary technical perspectives.</p></div>
+              <button class="button button-primary" type="button" data-trace-advance="attribute">Inspect the evidence lenses <span class="button-arrow" aria-hidden="true">→</span></button>
+            </div>
+          </section>
+
+          <section class="trace-stage-group trace-attribute-stage" id="trace-attribute" data-trace-stage="attribute" aria-labelledby="method-title">
+            <section class="method-workspace" aria-labelledby="method-title">
+              <div class="section-heading compact" data-reveal="heading"><div><p class="eyebrow">03 · Attribute</p><h2 id="method-title">Let the evidence lenses disagree</h2></div><p id="method-reading-guide">Each lens asks a different technical question about the same predicted class. A bright area is method-specific evidence, not a universal object outline.</p></div>
+              <div class="method-tabs" data-reveal="content" id="method-tabs" role="tablist" aria-label="Explanation methods"></div>
+              <div class="method-detail" data-reveal="aside" id="method-detail-panel" role="tabpanel" aria-live="polite">
+                <div class="method-overlay-wrap"><img id="method-overlay" alt="Selected method attribution overlay" /></div>
+                <article class="method-explainer">
+                  <p class="method-family" id="method-family">—</p>
+                  <h3 id="method-name">—</h3>
+                  <p id="method-description">—</p>
+                  <dl class="metric-list">
+                    <div><dt>Deletion AUC <span class="info-wrap"><button class="info-button" type="button" data-info="Deletion AUC summarises how quickly the explained-class probability falls as a method’s highest-ranked patches are removed. Lower is stronger because the prediction loses support sooner." aria-label="Explain deletion AUC">i</button></span></dt><dd id="method-deletion">—</dd></div>
+                    <div><dt>Insertion AUC <span class="info-wrap"><button class="info-button" type="button" data-info="Insertion AUC summarises how quickly the explained-class probability returns as a method’s highest-ranked patches are restored. Higher is stronger because the prediction recovers sooner." aria-label="Explain insertion AUC">i</button></span></dt><dd id="method-insertion">—</dd></div>
+                    <div><dt>Runtime</dt><dd id="method-runtime">—</dd></div>
+                  </dl>
+                </article>
+              </div>
+            </section>
+
+            <section class="consensus-section" id="consensus-section" hidden aria-labelledby="consensus-title">
+              <div class="consensus-visual"><canvas id="consensus-overlay" width="448" height="448" role="img" aria-label="Agreement overlay across compatible explanation methods"></canvas></div>
+              <div class="consensus-copy"><p class="eyebrow">Agreement signal</p><h2 id="consensus-title">Where the lenses converge <span class="info-wrap"><button class="info-button" type="button" data-info="Agreement is calculated by checking which image patches were ranked in the top evidence region by more than one compatible, class-specific explanation method. It is a useful cross-check, not proof of causality." aria-label="Explain agreement signal">i</button></span></h2><p id="consensus-description">This view highlights image patches selected by multiple compatible explanation methods.</p><dl class="consensus-metrics"><div><dt>Compatible lenses</dt><dd id="consensus-method-count">—</dd></div><div><dt>Top evidence region</dt><dd id="consensus-top-region">—</dd></div></dl><p class="consensus-note">Shared regions are a stronger lead for investigation because independent class-specific lenses elevated them. They are still not proof of causal ground truth.</p></div>
+            </section>
+            <div class="stage-meaning-grid stage-meaning-grid--evidence" aria-label="How to compare explanation methods">
+              <article><span>Compare patterns, not colours</span><p>Each map measures a different route to evidence. Look for meaningful patterns that survive across lenses rather than trusting one vivid region.</p></article>
+              <article><span>Agreement is a stronger lead</span><p>When compatible class-specific lenses elevate the same patches, that region deserves closer attention—not automatic certainty.</p></article>
+              <article><span>The next test</span><p>Visual plausibility is not enough. The next stage checks whether the ranked patches actually influence this prediction.</p></article>
+            </div>
+            <div class="stage-continuation">
+              <div><span class="stage-complete">Evidence compared</span><h3>Now test whether the ranking actually matters.</h3><p>Remove the active lens’s highest-ranked patches and watch the explained-class probability respond.</p></div>
+              <button class="button button-primary" type="button" data-trace-advance="challenge">Stress-test the evidence <span class="button-arrow" aria-hidden="true">→</span></button>
+            </div>
+          </section>
+
+          <section class="challenge-section" id="trace-challenge" data-trace-stage="challenge" aria-labelledby="challenge-title">
+            <div class="section-heading compact" data-reveal="heading"><div><p class="eyebrow">04 · Challenge</p><h2 id="challenge-title">Challenge the prediction</h2></div><p>This is the audit’s practical test. Each position replaces the active lens’s highest-ranked patches with neutral pixels and shows how the explained-class probability responds.</p></div>
+            <div class="challenge-reading-key" aria-label="Evidence stress-test sequence">
+              <span>Ranked patches</span><i aria-hidden="true">→</i><span>Neutral baseline</span><i aria-hidden="true">→</i><span>Class probability</span>
+            </div>
+            <div class="challenge-grid" data-reveal="content">
+              <figure class="challenge-frame"><img id="challenge-image" alt="Evidence stress-test frame" /><canvas id="challenge-canvas" width="224" height="224" hidden role="img" aria-label="Selected patches removed from the model input"></canvas><figcaption id="challenge-frame-caption">Select a stage to inspect the recorded evidence path.</figcaption></figure>
+              <article class="challenge-controls">
+                <p class="challenge-method" id="challenge-method">Evidence stress test</p>
+                <h3 id="challenge-status">Recorded perturbation path</h3>
+                <p id="challenge-copy">This audit records how the explained-class probability changes as ranked patches are removed.</p>
+                <label for="challenge-slider"><span>Evidence removed <span class="info-wrap"><button class="info-button" type="button" data-info="The control follows the active method’s recorded ranking. At each step, more of its highest-ranked visual patches are replaced with a neutral baseline." aria-label="Explain evidence removed">i</button></span></span><output id="challenge-percent">0%</output></label>
+                <input id="challenge-slider" type="range" min="0" max="0" value="0" step="1" disabled />
+                <div class="challenge-readout"><div><span>Class probability <span class="info-wrap"><button class="info-button" type="button" data-info="This is the model’s probability for the exact predicted class being explained after the shown patches have been removed." aria-label="Explain class probability">i</button></span></span><strong id="challenge-probability">—</strong></div><div><span>Confidence change <span class="info-wrap"><button class="info-button" type="button" data-info="This is the change in the explained-class probability compared with the unaltered model view. A larger negative change means the prediction lost more support." aria-label="Explain confidence change">i</button></span></span><strong id="challenge-change">—</strong></div></div>
+                <canvas id="challenge-chart" width="720" height="230" role="img" aria-label="Prediction probability during the evidence stress test"></canvas>
+                <p class="challenge-fallback" id="challenge-fallback" hidden>Visual stress-test frames are not included for this analysis, but its recorded faithfulness curve remains available below.</p>
+              </article>
+            </div>
+            <div class="stage-meaning-grid stage-meaning-grid--challenge" aria-label="How to interpret the evidence stress test">
+              <article><span>What changes</span><p>The image, slider, and line chart all follow the same ranked removal path for the active explanation method.</p></article>
+              <article><span>What a sharp drop means</span><p>If the target probability falls sooner, that lens ranked influential patches earlier in this image and protocol.</p></article>
+              <article><span>What it does not mean</span><p>This supports faithfulness for one model decision. It is not a human-style causal explanation or a universal method ranking.</p></article>
+            </div>
+            <div class="stage-continuation">
+              <div><span class="stage-complete">Stress test complete</span><h3>Now compare every lens under the same protocol.</h3><p>The final view brings the visual evidence and the faithfulness curves together.</p></div>
+              <button class="button button-primary" type="button" data-trace-advance="evaluate">Compare the faithfulness results <span class="button-arrow" aria-hidden="true">→</span></button>
+            </div>
+          </section>
+
+          <section class="trace-stage-group trace-evaluate-stage" id="trace-evaluate" data-trace-stage="evaluate" aria-labelledby="faithfulness-title">
+            <section class="faithfulness-section" aria-labelledby="faithfulness-title">
+              <div class="section-heading compact" data-reveal="heading"><div><p class="eyebrow">05 · Evaluate</p><h2 id="faithfulness-title">Does the evidence hold up?</h2></div><p id="faithfulness-protocol">These curves compare each selected method under one shared 196-patch protocol.</p></div>
+              <div class="curve-grid" data-reveal="content">
+                <article class="curve-card">
+                  <div class="curve-heading"><h3>Deletion <span class="info-wrap"><button class="info-button" type="button" data-info="Deletion progressively removes patches in each method’s importance order. A strong ranking makes the model’s target probability fall quickly, producing a lower area under this curve." aria-label="Explain deletion curve">i</button></span></h3><span>Lower is better</span></div>
+                  <p class="curve-explainer">A lower deletion AUC means the target probability fell sooner when that method’s top-ranked patches were removed.</p>
+                  <div class="curve-plot">
+                    <canvas id="deletion-chart" width="720" height="340" role="img" aria-label="Deletion probability curves"></canvas>
+                    <canvas class="curve-lines" aria-hidden="true"></canvas>
+                  </div>
+                </article>
+                <article class="curve-card">
+                  <div class="curve-heading"><h3>Insertion <span class="info-wrap"><button class="info-button" type="button" data-info="Insertion progressively restores patches in each method’s importance order. A strong ranking makes the model’s target probability recover quickly, producing a higher area under this curve." aria-label="Explain insertion curve">i</button></span></h3><span>Higher is better</span></div>
+                  <p class="curve-explainer">A higher insertion AUC means the target probability recovered sooner when those patches were restored.</p>
+                  <div class="curve-plot">
+                    <canvas id="insertion-chart" width="720" height="340" role="img" aria-label="Insertion probability curves"></canvas>
+                    <canvas class="curve-lines" aria-hidden="true"></canvas>
+                  </div>
+                </article>
+              </div>
+              <div class="comparison-list" id="comparison-list"></div>
+            </section>
+
+            <section class="insight-section" aria-labelledby="insight-title">
+              <div class="section-heading compact"><div><p class="eyebrow">The results in context</p><h2 id="insight-title">What this comparison tells us</h2></div><p>Read these observations alongside the maps and the shared faithfulness test.</p></div>
+              <div class="insight-grid" id="insight-grid"></div>
+            </section>
+
+            <section class="verdict-section" aria-labelledby="verdict-title">
+              <div class="verdict-mark" aria-hidden="true">✓</div>
+              <div><p class="eyebrow">Evidence verdict</p><h2 id="verdict-title">What this audit can support <span class="info-wrap"><button class="info-button" type="button" data-info="The verdict summarises the evidence for this one model decision. It combines explanation maps with the shared patch-removal test; it does not claim ground-truth causality or a universal best method." aria-label="Explain evidence verdict">i</button></span></h2><p id="verdict-summary">The audit combines multiple evidence lenses with a shared patch-removal test.</p></div>
+              <dl class="verdict-metrics"><div><dt>Explained class</dt><dd id="verdict-class">—</dd></div><div><dt>Strongest deletion result</dt><dd id="verdict-deletion">—</dd></div><div><dt>Strongest insertion result</dt><dd id="verdict-insertion">—</dd></div></dl>
+            </section>
+
+            <section class="guide-panel">
+              <span class="guide-icon" aria-hidden="true">✦</span>
+              <div><h2>How to read this workspace</h2><p>Use the maps and curves together: the maps propose evidence, while the curves test the ordering of that evidence. The result is comparative evidence for this image and model decision—not ground-truth causality.</p></div>
+            </section>
+            <div class="audit-complete">
+              <h3>Evidence audit completed</h3>
+              <div class="audit-actions">
+                <a class="button button-primary" id="download-evidence-report" href="#" download hidden>Download evidence report <span class="button-arrow" aria-hidden="true">↓</span></a>
+                <button class="button button-quiet" id="complete-explore" type="button">Explore another image <span class="button-arrow" aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="chapter-navigation" id="chapter-navigation" aria-label="Chapter navigation" hidden>
+      <button class="icon-control" type="button" data-chapter-direction="-1" aria-label="Previous chapter" title="Previous chapter">↑</button>
+      <span id="chapter-position" aria-hidden="true"></span>
+      <button class="icon-control" type="button" data-chapter-direction="1" aria-label="Next chapter" title="Next chapter">↓</button>
+    </div>
+
+    <div class="progress-overlay" id="progress-overlay" hidden>
+      <div class="progress-pattern" aria-hidden="true"></div>
+      <div class="progress-card">
+        <svg class="progress-infinity" viewBox="0 0 260 120" aria-hidden="true">
+          <defs><path id="infinity-loop" pathLength="610" d="M130 60C100 21 83 14 60 16C30 18 16 36 16 60C16 84 34 104 61 104C92 104 112 80 130 60C153 33 172 16 199 16C227 16 244 36 244 60C244 84 226 104 199 104C170 104 152 84 130 60Z" /></defs>
+          <use class="infinity-base" href="#infinity-loop" />
+          <use class="infinity-light" href="#infinity-loop" />
+        </svg>
+        <div class="progress-meter" id="progress-meter" role="progressbar" aria-label="Analysis preparation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="progress-percent" aria-hidden="true">0%</span>
+          <div class="progress-track" aria-hidden="true"><i id="progress-bar"></i></div>
+        </div>
+        <div class="progress-status" role="status" aria-live="polite" aria-atomic="true">
+          <h2 id="progress-title">Preparing the image</h2>
+          <p id="progress-copy">The evidence will appear as soon as it is ready.</p>
+        </div>
+      </div>
+    </div>
+
+    <template id="recent-delete-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7" />
+      </svg>
+    </template>
+
+    <dialog class="delete-dialog" id="delete-recent-dialog" aria-labelledby="delete-recent-title" aria-describedby="delete-recent-copy">
+      <form id="delete-recent-form">
+        <h2 id="delete-recent-title">Delete this analysis?</h2>
+        <p id="delete-recent-copy">This removes <strong id="delete-recent-name"></strong> from Recent Images and deletes its saved prediction data.</p>
+        <p id="delete-recent-error" class="form-error" role="alert" hidden></p>
+        <div class="delete-dialog-actions">
+          <button class="button button-quiet" id="delete-recent-cancel" type="button" autofocus>Cancel</button>
+          <button class="button delete-confirm" id="delete-recent-confirm" type="submit">Delete analysis</button>
+        </div>
+      </form>
+    </dialog>
+
+    <audio id="background-music" src="/assets/scene/ambient.wav" preload="none" loop></audio>
+    <script src="/assets/cinema.js?v=trace-crossfade" defer></script>
+    <script src="/assets/app.js?v=evidence-report" defer></script>
+    <script src="/assets/token-patches.js?v=1" defer></script>
+    <script src="/assets/token-scene.js?v=grid-opening-restored" defer></script>
+  </body>
+</html>

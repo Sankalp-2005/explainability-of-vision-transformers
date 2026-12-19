@@ -1,0 +1,310 @@
+.spatial-story {
+  --scene-ink: #f0f4e9;
+  --scene-muted: #aebdb5;
+  --scene-accent: #c4edce;
+  --scene-gutter: 32px;
+  position: relative;
+  isolation: isolate;
+  margin-inline: calc(50% - 50vw);
+  color: var(--scene-ink);
+  background: radial-gradient(ellipse 55% 360px at 50% 0, #1b342968, transparent), var(--canvas);
+}
+
+.spatial-copy {
+  width: min(1000px, calc(100% - 2 * var(--scene-gutter)));
+  margin-inline: auto;
+  padding: clamp(24px, 4svh, 52px) 0 8px;
+  text-align: center;
+}
+
+.spatial-copy h1 {
+  margin: 0;
+  font-family: var(--display-type);
+  font-size: clamp(3.1rem, 5.75vw, 5.2rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.spatial-copy h1 em { color: var(--scene-accent); font-style: normal; }
+.spatial-actions { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; }
+.scene-action {
+  padding: 0 26px;
+  border-color: #526f5e;
+  background-color: #10221c;
+  color: #c7d9cd;
+  font-size: .82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.scene-action::after { border-radius: inherit; }
+.scene-action:is(:hover, :focus-visible) { color: var(--scene-ink); border-color: #8eb49b; background-color: #193127; }
+.spatial-story a:focus-visible { outline: 2px solid #e6f5e7; outline-offset: 6px; }
+
+.spatial-track { position: relative; }
+
+.spatial-stage {
+  position: relative;
+  width: min(1060px, calc(100% - 2 * var(--scene-gutter)));
+  margin-inline: auto;
+  padding-bottom: 26px;
+}
+
+.spatial-visual {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 860px);
+  height: clamp(300px, 62svh, 680px);
+  margin-inline: auto;
+}
+
+.spatial-art { position: absolute; inset: 0; }
+
+.scene-method-nav {
+  position: absolute;
+  z-index: 1;
+  top: var(--scene-method-center, 50%);
+  left: 50%;
+  display: flex;
+  justify-content: space-between;
+  width: min(calc(100% - 20px), calc(var(--scene-method-side, 76%) + 184px));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: scene-method-controls .28s var(--motion-ease) both;
+}
+.scene-method-arrow {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 7.4vw, 72px);
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--control-radius);
+  background: transparent;
+  color: #b1c3b7;
+  pointer-events: auto;
+  transition: color .24s ease;
+}
+.scene-method-arrow:is(:hover, :focus-visible) { color: var(--scene-ink); }
+.scene-method-arrow span {
+  position: relative;
+  width: calc(100% - 6px);
+  height: 1px;
+  background: currentColor;
+  filter: drop-shadow(0 0 2px #081310);
+  transition: translate .28s var(--motion-ease);
+}
+.scene-method-arrow span::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  transform: rotate(45deg);
+  transform-origin: right center;
+}
+.scene-method-arrow[data-scene-step="-1"] span { transform: scaleX(-1); }
+.scene-method-arrow:hover span { translate: 4px; }
+.scene-method-arrow[data-scene-step="-1"]:hover span { translate: -4px; }
+@keyframes scene-method-controls { from { opacity: 0; } to { opacity: 1; } }
+
+#token-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#token-scene.is-rendered { opacity: 1; }
+.spatial-visual:has(.is-rendered) .spatial-fallback { visibility: hidden; }
+.spatial-story[data-scene-entry] .spatial-fallback { visibility: hidden; }
+
+.spatial-heatmap {
+  display: none;
+  position: absolute;
+  left: 50%;
+  max-width: none;
+  opacity: 0;
+  box-shadow: 0 0 0 1px #b7f1d05c;
+  pointer-events: none;
+}
+
+.spatial-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  background: radial-gradient(ellipse at center, #294e3c73, transparent 66%);
+}
+
+.spatial-fallback img {
+  width: auto;
+  height: 90%;
+  max-width: 88%;
+  object-fit: contain;
+  border: 1px solid #aac9b65c;
+}
+
+.scene-coordinate {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #9cb3a5;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: .58rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.scene-coordinate-top { top: 6%; }
+.scene-coordinate-bottom { bottom: 6%; }
+
+.spatial-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: clamp(12px, 2.5svh, 22px);
+}
+.spatial-caption-track { display: grid; padding: 12px 24px 0 0; border-top: 1px solid #9dbca130; }
+.spatial-caption { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity .44s ease, transform .44s ease, visibility .44s; }
+.spatial-caption h2 { margin: 0 0 5px; color: var(--scene-ink); font-size: .9rem; font-weight: 500; }
+.spatial-caption p { max-width: 520px; margin: 0; color: var(--scene-muted); font-size: .76rem; line-height: 1.55; }
+
+.spatial-story[data-phase="0"] [data-scene-caption="0"],
+.spatial-story[data-phase="1"] [data-scene-caption="1"],
+.spatial-story[data-phase="2"] [data-scene-caption="2"] { opacity: 1; visibility: visible; transform: none; }
+
+.scene-method-captions { display: grid; }
+.scene-method-caption { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(4px); }
+.scene-method-caption[data-selected] {
+  visibility: inherit;
+  opacity: 1;
+  transform: none;
+  transition: opacity .36s ease, transform .36s var(--motion-ease);
+}
+.scene-method-caption h3 { margin: 0 0 3px; color: var(--scene-accent); font-size: .77rem; font-weight: 600; }
+
+.scene-journey {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #9dbca130;
+  color: #819b8d;
+  font-size: .59rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.scene-journey i { width: 22px; height: 1px; background: #486354; }
+.scene-journey span { transition: color .35s ease; }
+.spatial-story[data-phase="0"] .scene-journey span:nth-of-type(1),
+.spatial-story[data-phase="1"] .scene-journey span:nth-of-type(2),
+.spatial-story[data-phase="2"] .scene-journey span:nth-of-type(3) { color: var(--scene-accent); }
+.spatial-story + .explore-section { border-top: 0; }
+
+
+@media (max-width: 900px) {
+  .spatial-copy h1 { font-size: clamp(2.8rem, 7.6vw, 4.55rem); }
+}
+
+@media (max-width: 650px) {
+  .spatial-story { --scene-gutter: 20px; }
+  .spatial-copy { padding-top: 28px; }
+  .spatial-copy h1 { font-size: clamp(2.5rem, 9.7vw, 3.9rem); }
+  .spatial-actions { gap: 12px 10px; }
+  .scene-action { padding-inline: 20px; }
+  .spatial-visual { height: auto; aspect-ratio: 1 / 1.06; margin-top: 10px; }
+  .scene-coordinate { left: 1%; right: 1%; font-size: .51rem; letter-spacing: .025em; }
+  .scene-coordinate-top { top: 4%; }
+  .scene-coordinate-bottom { bottom: 4%; }
+  .spatial-footer { grid-template-columns: 1fr; }
+  .spatial-caption-track { padding-right: 0; text-align: center; }
+  .spatial-caption p { margin-inline: auto; }
+  .scene-journey { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spatial-story *, .spatial-story *::before, .spatial-story *::after { transition: none !important; animation: none !important; }
+}
+
+/* The lead and the animated image share one sticky viewport on home. */
+@media (prefers-reduced-motion: no-preference) {
+  .spatial-story.is-interactive { --scene-height: max(420px, calc(100svh - var(--cinema-header))); }
+  .spatial-story.is-interactive .spatial-track { height: calc(var(--scene-height) + 118svh); }
+  .spatial-story.is-interactive .spatial-stage {
+    position: sticky;
+    top: var(--cinema-header);
+    width: min(100%, 1560px);
+    height: var(--scene-height);
+    padding: 0;
+  }
+  .spatial-story.is-interactive .spatial-copy {
+    position: fixed;
+    z-index: 3;
+    left: 50%;
+    top: var(--cinema-header);
+    transform: translate(-50%, var(--intro-offset, 0px));
+    opacity: var(--intro-opacity, 1);
+    visibility: var(--intro-visibility, visible);
+    padding-top: clamp(20px, 3.5svh, 40px);
+  }
+  .spatial-story.is-interactive .spatial-visual {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  .spatial-story.is-interactive .spatial-heatmap { display: block; }
+  .spatial-story.is-interactive .spatial-footer {
+    position: absolute;
+    inset: auto var(--scene-gutter) clamp(14px, 2.25svh, 24px);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px clamp(16px, 2vw, 28px);
+    padding-top: 8px;
+    border-top: 1px solid rgb(157 188 161 / calc(.19 * var(--scene-label-opacity, 0)));
+  }
+  .spatial-story.is-interactive :is(.scene-coordinate, .spatial-caption-track, .scene-journey) {
+    opacity: var(--scene-label-opacity, 0);
+  }
+  .spatial-story.is-interactive .scene-coordinate-bottom { display: none; }
+  .spatial-story.is-interactive .spatial-caption-track { grid-area: 1 / 1; padding: 0; border: 0; }
+  .spatial-story.is-interactive .scene-journey {
+    grid-area: 1 / 3;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+  }
+  .spatial-story.is-interactive .spatial-actions {
+    grid-area: 1 / 2;
+    transition: opacity .48s var(--motion-ease), transform .55s var(--motion-ease);
+  }
+  .spatial-story.is-interactive:not([data-scene-complete]) .spatial-actions {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 1050px) and (prefers-reduced-motion: no-preference) {
+  .spatial-story.is-interactive .spatial-footer { grid-template-columns: minmax(0, 1fr) auto; }
+  .spatial-story.is-interactive .spatial-caption-track { grid-area: 1 / 1 / span 2; }
+  .spatial-story.is-interactive .scene-journey { grid-area: 2 / 2; justify-content: center; }
+}
+
+@media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
+  .spatial-story.is-interactive .spatial-footer { grid-template-columns: 1fr; row-gap: 12px; }
+  .spatial-story.is-interactive .spatial-caption-track { grid-area: 1 / 1; }
+  .spatial-story.is-interactive .spatial-actions { grid-area: 2 / 1; }
+}

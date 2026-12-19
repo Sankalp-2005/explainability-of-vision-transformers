@@ -1,0 +1,51 @@
+seed: 42
+
+model:
+  name: vit_base_patch16_224
+  pretrained: true
+  device: auto
+
+data:
+  imagenet_root: null
+  n_per_class: 1
+  dev_n: 50
+
+baseline:
+  value: 0.0
+
+explain:
+  target: predicted
+  methods: [rollout, gradcam, ig, lrp, lime, shap]
+  reference: random
+
+gradcam:
+  target_layer: "blocks[-1].norm1"
+
+ig:
+  n_steps: 100
+  method: gausslegendre
+  internal_batch_size: 32
+
+lime:
+  n_segments: 50
+  compactness: 10
+  sigma: 1
+  num_samples: 1000
+  batch_size: 64
+
+shap:
+  nsamples: 1000
+  batch_size: 64
+
+eval:
+  patch_size: 16
+  batch_size: 64
+  chunk: 100
+
+stats:
+  n_boot: 10000
+  alpha: 0.05
+  seed: 0
+
+paths:
+  results: results

@@ -1,0 +1,8 @@
+extends: default.yaml
+
+# Presentation-only profile. It never changes benchmark artifacts or protocol.
+lime:
+  num_samples: 200
+
+shap:
+  nsamples: 200

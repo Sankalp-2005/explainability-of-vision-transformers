@@ -1,0 +1,3 @@
+*.bat text eol=crlf
+/demo_cache/web/** -text
+/demo_cache/gallery/** -text

@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local environments, data, and exports
+/.env*
+*.lnk
+/data/
+/results/
+/output/
+/paper/
+/IMPLEMENTATION.md
+/docs/DECISIONS.md
+/docs/EXPERIENCE_REDESIGN.md
+/configs/local_*.yaml
+/configs/imagenet_hf*.yaml
+
+# Track only the release manifest and its explicitly staged curated results.
+/demo_cache/*
+!/demo_cache/manifest.v1.json
